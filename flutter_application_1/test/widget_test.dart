@@ -1,31 +1,26 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
+// ✔ תיקון: בדיקת המונה של הדוגמה הוחלפה בבדיקה שהאפליקציה עולה עם ה-theme שלנו.
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-// ✔ תיקון: ה-import לפי שם החבילה החדש
-import 'package:citylens/main.dart';
+import 'package:citylens/app.dart';
+import 'package:citylens/core/theme/app_colors.dart';
+import 'package:citylens/features/auth/presentation/splash_screen.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  testWidgets('App starts on the splash screen with the CityLens theme', (
+    tester,
+  ) async {
+    await tester.pumpWidget(const CityLensApp());
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    expect(find.byType(SplashScreen), findsOneWidget);
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+    final context = tester.element(find.byType(SplashScreen));
+    expect(Theme.of(context).colorScheme.primary, AppColors.primary);
+    expect(Theme.of(context).scaffoldBackgroundColor, AppColors.background);
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    // הגודל בפועל, אחרי ש-Flutter מיזג את טבלת הגדלים (NFR-10).
+    final text = Theme.of(context).textTheme;
+    expect(text.bodySmall!.fontSize, greaterThanOrEqualTo(16));
+    expect(text.labelSmall!.fontSize, greaterThanOrEqualTo(16));
   });
 }
