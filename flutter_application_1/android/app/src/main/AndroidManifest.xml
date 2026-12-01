@@ -1,6 +1,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- ✔ תיקון: שם האפליקציה כפי שמוצג מתחת לאייקון -->
     <application
-        android:label="flutter_application_1"
+        android:label="CityLens AI"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity
