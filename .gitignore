@@ -1,1 +1,8 @@
 מטלת-PRD.pdf
+# ✔ תיקון: חומרי קורס לא נכנסים ל-git
+*תרגול*.pdf
+
+# ✔ תיקון: סודות של השרת
+server/.env
+server/*service-account*.json
+__pycache__/
