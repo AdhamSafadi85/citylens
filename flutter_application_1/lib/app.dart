@@ -3,10 +3,11 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 
 import 'core/l10n/app_locales.dart';
 import 'core/l10n/generated/app_localizations.dart';
+import 'core/routing/app_router.dart';
 import 'core/theme/app_theme.dart';
 import 'features/auth/presentation/splash_screen.dart';
 
-/// שורש האפליקציה. ניתוב (צעד 4) יתווסף כאן.
+/// שורש האפליקציה: שפה, theme וניתוב.
 // ✔ תיקון: StatefulWidget עם ValueNotifier לשפה שנבחרה, ותמיכה בעברית ובערבית.
 class CityLensApp extends StatefulWidget {
   const CityLensApp({super.key});
@@ -44,6 +45,8 @@ class _CityLensAppState extends State<CityLensApp> {
           GlobalCupertinoLocalizations.delegate,
         ],
         home: SplashScreen(onLocaleChanged: (l) => _locale.value = l),
+        // ✔ תיקון: כל שאר המסכים נפתחים לפי שם נתיב (lib/core/routing/).
+        onGenerateRoute: AppRouter.onGenerateRoute,
       ),
     );
   }

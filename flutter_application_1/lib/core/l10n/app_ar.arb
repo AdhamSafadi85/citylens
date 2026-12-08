@@ -7,5 +7,16 @@
   "languageEnglish": "English",
   "roleResident": "مواطن",
   "roleCrew": "طاقم الصيانة",
-  "roleManager": "مدير"
+  "roleManager": "مدير",
+  "screenLogin": "تسجيل الدخول",
+  "screenDailyRoute": "مسار اليوم",
+  "screenDriveMode": "وضع القيادة",
+  "screenDetections": "الأعطال المكتشفة",
+  "screenTaskDetails": "تفاصيل المهمة",
+  "screenNewReport": "الإبلاغ عن عطل",
+  "screenMyReports": "بلاغاتي",
+  "screenDashboard": "لوحة التحكم",
+  "continueButton": "متابعة",
+  "pageNotFound": "الصفحة غير موجودة",
+  "devSignInAs": "الدخول بصفة {role} (مؤقت)"
 }

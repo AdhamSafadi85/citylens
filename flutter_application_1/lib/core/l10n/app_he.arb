@@ -31,5 +31,55 @@
   "roleManager": "מנהל",
   "@roleManager": {
     "description": "תפקיד: מנהל."
+  },
+  "screenLogin": "כניסה",
+  "@screenLogin": {
+    "description": "S-1: כותרת מסך הכניסה."
+  },
+  "screenDailyRoute": "מסלול היום",
+  "@screenDailyRoute": {
+    "description": "S-2: כותרת מסך מסלול היום (בית של צוות האחזקה)."
+  },
+  "screenDriveMode": "מצב נסיעה",
+  "@screenDriveMode": {
+    "description": "S-3: כותרת מסך מצב נסיעה."
+  },
+  "screenDetections": "תקלות שזוהו",
+  "@screenDetections": {
+    "description": "S-4: כותרת מסך התקלות שזוהו בנסיעה."
+  },
+  "screenTaskDetails": "פרטי משימה",
+  "@screenTaskDetails": {
+    "description": "S-5: כותרת מסך פרטי משימה."
+  },
+  "screenNewReport": "דיווח על תקלה",
+  "@screenNewReport": {
+    "description": "S-6: כותרת מסך דיווח תושב."
+  },
+  "screenMyReports": "הדיווחים שלי",
+  "@screenMyReports": {
+    "description": "S-7: כותרת מסך הדיווחים שלי (בית של התושב)."
+  },
+  "screenDashboard": "לוח בקרה",
+  "@screenDashboard": {
+    "description": "S-8: כותרת לוח הבקרה (בית של המנהל)."
+  },
+  "continueButton": "המשך",
+  "@continueButton": {
+    "description": "כפתור מעבר ממסך הפתיחה למסך הכניסה."
+  },
+  "pageNotFound": "המסך לא נמצא",
+  "@pageNotFound": {
+    "description": "כותרת למסך שמוצג כשנתיב הניווט לא קיים."
+  },
+  "devSignInAs": "כניסה כ{role} (זמני)",
+  "@devSignInAs": {
+    "description": "כפתור כניסה זמני, רק בגרסת debug. יימחק כשתתווסף כניסה עם Firebase Auth.",
+    "placeholders": {
+      "role": {
+        "type": "String",
+        "example": "תושב"
+      }
+    }
   }
 }

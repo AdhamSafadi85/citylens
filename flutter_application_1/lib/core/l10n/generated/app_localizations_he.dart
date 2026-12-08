@@ -32,4 +32,39 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get roleManager => 'מנהל';
+
+  @override
+  String get screenLogin => 'כניסה';
+
+  @override
+  String get screenDailyRoute => 'מסלול היום';
+
+  @override
+  String get screenDriveMode => 'מצב נסיעה';
+
+  @override
+  String get screenDetections => 'תקלות שזוהו';
+
+  @override
+  String get screenTaskDetails => 'פרטי משימה';
+
+  @override
+  String get screenNewReport => 'דיווח על תקלה';
+
+  @override
+  String get screenMyReports => 'הדיווחים שלי';
+
+  @override
+  String get screenDashboard => 'לוח בקרה';
+
+  @override
+  String get continueButton => 'המשך';
+
+  @override
+  String get pageNotFound => 'המסך לא נמצא';
+
+  @override
+  String devSignInAs(String role) {
+    return 'כניסה כ$role (זמני)';
+  }
 }

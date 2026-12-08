@@ -32,4 +32,39 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get roleManager => 'Manager';
+
+  @override
+  String get screenLogin => 'Sign in';
+
+  @override
+  String get screenDailyRoute => 'Today\'s route';
+
+  @override
+  String get screenDriveMode => 'Drive mode';
+
+  @override
+  String get screenDetections => 'Detected issues';
+
+  @override
+  String get screenTaskDetails => 'Task details';
+
+  @override
+  String get screenNewReport => 'Report an issue';
+
+  @override
+  String get screenMyReports => 'My reports';
+
+  @override
+  String get screenDashboard => 'Dashboard';
+
+  @override
+  String get continueButton => 'Continue';
+
+  @override
+  String get pageNotFound => 'Page not found';
+
+  @override
+  String devSignInAs(String role) {
+    return 'Sign in as $role (temporary)';
+  }
 }

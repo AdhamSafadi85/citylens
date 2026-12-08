@@ -147,6 +147,72 @@ abstract class AppLocalizations {
   /// In he, this message translates to:
   /// **'מנהל'**
   String get roleManager;
+
+  /// S-1: כותרת מסך הכניסה.
+  ///
+  /// In he, this message translates to:
+  /// **'כניסה'**
+  String get screenLogin;
+
+  /// S-2: כותרת מסך מסלול היום (בית של צוות האחזקה).
+  ///
+  /// In he, this message translates to:
+  /// **'מסלול היום'**
+  String get screenDailyRoute;
+
+  /// S-3: כותרת מסך מצב נסיעה.
+  ///
+  /// In he, this message translates to:
+  /// **'מצב נסיעה'**
+  String get screenDriveMode;
+
+  /// S-4: כותרת מסך התקלות שזוהו בנסיעה.
+  ///
+  /// In he, this message translates to:
+  /// **'תקלות שזוהו'**
+  String get screenDetections;
+
+  /// S-5: כותרת מסך פרטי משימה.
+  ///
+  /// In he, this message translates to:
+  /// **'פרטי משימה'**
+  String get screenTaskDetails;
+
+  /// S-6: כותרת מסך דיווח תושב.
+  ///
+  /// In he, this message translates to:
+  /// **'דיווח על תקלה'**
+  String get screenNewReport;
+
+  /// S-7: כותרת מסך הדיווחים שלי (בית של התושב).
+  ///
+  /// In he, this message translates to:
+  /// **'הדיווחים שלי'**
+  String get screenMyReports;
+
+  /// S-8: כותרת לוח הבקרה (בית של המנהל).
+  ///
+  /// In he, this message translates to:
+  /// **'לוח בקרה'**
+  String get screenDashboard;
+
+  /// כפתור מעבר ממסך הפתיחה למסך הכניסה.
+  ///
+  /// In he, this message translates to:
+  /// **'המשך'**
+  String get continueButton;
+
+  /// כותרת למסך שמוצג כשנתיב הניווט לא קיים.
+  ///
+  /// In he, this message translates to:
+  /// **'המסך לא נמצא'**
+  String get pageNotFound;
+
+  /// כפתור כניסה זמני, רק בגרסת debug. יימחק כשתתווסף כניסה עם Firebase Auth.
+  ///
+  /// In he, this message translates to:
+  /// **'כניסה כ{role} (זמני)'**
+  String devSignInAs(String role);
 }
 
 class _AppLocalizationsDelegate

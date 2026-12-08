@@ -2,10 +2,11 @@ import 'package:flutter/material.dart';
 
 import '../../../core/l10n/app_locales.dart';
 import '../../../core/l10n/generated/app_localizations.dart';
+import '../../../core/routing/app_routes.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_theme.dart';
 
-/// מסך זמני עד שיהיה מסך כניסה (S-1).
+/// מסך פתיחה: שם האפליקציה, בחירת שפה ומעבר למסך הכניסה (S-1).
 // ✔ תיקון: נוספו שם האפליקציה ובוחר שפה (זמנית כאן; יעבור להגדרות בהמשך).
 class SplashScreen extends StatelessWidget {
   const SplashScreen({super.key, required this.onLocaleChanged});
@@ -66,6 +67,13 @@ class SplashScreen extends StatelessWidget {
                   ],
                   selected: {Locale(current.languageCode)},
                   onSelectionChanged: (s) => onLocaleChanged(s.first),
+                ),
+                // ✔ תיקון: מעבר למסך הכניסה. push רגיל, כדי שאפשר לחזור ולהחליף שפה.
+                const SizedBox(height: 48),
+                FilledButton(
+                  onPressed: () =>
+                      Navigator.pushNamed(context, AppRoutes.login),
+                  child: Text(l10n.continueButton),
                 ),
               ],
             ),

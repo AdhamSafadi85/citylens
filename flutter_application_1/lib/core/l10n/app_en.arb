@@ -7,5 +7,16 @@
   "languageEnglish": "English",
   "roleResident": "Resident",
   "roleCrew": "Maintenance crew",
-  "roleManager": "Manager"
+  "roleManager": "Manager",
+  "screenLogin": "Sign in",
+  "screenDailyRoute": "Today's route",
+  "screenDriveMode": "Drive mode",
+  "screenDetections": "Detected issues",
+  "screenTaskDetails": "Task details",
+  "screenNewReport": "Report an issue",
+  "screenMyReports": "My reports",
+  "screenDashboard": "Dashboard",
+  "continueButton": "Continue",
+  "pageNotFound": "Page not found",
+  "devSignInAs": "Sign in as {role} (temporary)"
 }
