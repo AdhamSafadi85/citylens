@@ -35,7 +35,8 @@ class _CityLensAppState extends State<CityLensApp> {
         theme: AppTheme.light(),
         locale: locale,
         supportedLocales: AppLocales.supported,
-        // גם המחרוזות של רכיבי Material (למשל "חזרה") וגם כיוון RTL מגיעים מכאן.
+        // גם המחרוזות של רכיבי Material (למשל "חזרה") וגם כיוון הכתיבה מגיעים מכאן.
+        // ✔ תיקון: RTL לעברית וערבית, LTR לאנגלית — לפי השפה, בלי קוד נוסף.
         localizationsDelegates: const [
           AppLocalizations.delegate,
           GlobalMaterialLocalizations.delegate,

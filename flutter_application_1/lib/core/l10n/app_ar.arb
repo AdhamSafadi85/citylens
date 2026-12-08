@@ -4,6 +4,7 @@
   "chooseLanguage": "اختيار اللغة",
   "languageHebrew": "עברית",
   "languageArabic": "العربية",
+  "languageEnglish": "English",
   "roleResident": "مواطن",
   "roleCrew": "طاقم الصيانة",
   "roleManager": "مدير"

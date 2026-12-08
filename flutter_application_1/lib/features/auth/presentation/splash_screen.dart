@@ -58,6 +58,11 @@ class SplashScreen extends StatelessWidget {
                       value: AppLocales.arabic,
                       label: Text(l10n.languageArabic),
                     ),
+                    // ✔ תיקון: כפתור שלישי לאנגלית.
+                    ButtonSegment(
+                      value: AppLocales.english,
+                      label: Text(l10n.languageEnglish),
+                    ),
                   ],
                   selected: {Locale(current.languageCode)},
                   onSelectionChanged: (s) => onLocaleChanged(s.first),

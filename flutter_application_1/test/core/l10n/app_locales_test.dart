@@ -9,8 +9,13 @@ import 'package:citylens/core/l10n/generated/app_localizations.dart';
 final easternDigits = RegExp('[٠-٩۰-۹]');
 
 void main() {
-  test('Supported locales are exactly Hebrew and Arabic', () {
-    expect(AppLocales.supported, [AppLocales.hebrew, AppLocales.arabic]);
+  // ✔ תיקון: נוספה אנגלית. עברית ראשונה = ברירת המחדל.
+  test('Supported locales are exactly Hebrew, Arabic and English', () {
+    expect(AppLocales.supported, [
+      AppLocales.hebrew,
+      AppLocales.arabic,
+      AppLocales.english,
+    ]);
     expect(
       AppLocalizations.supportedLocales.toSet(),
       AppLocales.supported.toSet(),

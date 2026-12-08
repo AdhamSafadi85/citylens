@@ -65,13 +65,13 @@
 - מבנה שכבות לפי פיצ'ר: `lib/features/<feature>/{data,domain,presentation}` + `lib/core/` (theme, routing, l10n, services).
 - שמות מזהים, קבצים ו-commits באנגלית. הערות בקוד בעברית, קצרות, רק איפה שצריך "למה".
 - כשמתקנים קובץ קיים: לסמן כל שינוי בהערה `// ✔ תיקון: <מה ולמה>`.
-- **כל הטקסטים בממשק בעברית ובערבית בלבד** (ARB, `flutter_localizations`), RTL בכל המסכים. אין מחרוזת קשיחה ב-UI.
+- **כל הטקסטים בממשק בעברית, בערבית ובאנגלית** (ARB, `flutter_localizations`; עברית היא קובץ התבנית). RTL בעברית ובערבית, LTR באנגלית: רק `EdgeInsetsDirectional`, `AlignmentDirectional` ו-start/end, בלי left/right. שפת ההתחלה: שפת המכשיר אם היא he/ar/en, אחרת עברית. אין מחרוזת קשיחה ב-UI. (✔ תיקון: נוספה אנגלית כשפה שלישית — שינוי מה-PRD, שבו רק עברית וערבית.)
 - נגישות: טקסט ≥ 16, אזור לחיצה ≥ 48×48, ניגודיות ≥ 4.5:1, `Semantics` לכל כפתור.
 - שירותים חיצוניים מאחורי ממשק (interface) כדי שאפשר להחליף/לדמות:
   `AuthService`, `IssueRepository`, `ClassifierService` (עם `MockClassifierService` עד שנבחר מודל), `RouteService`, `BlurService`.
 
 ## מודל הנתונים (Firestore, לפי ERD ב-PRD)
-`users` (email, role: resident | crew | manager, language: he | ar) ·
+`users` (email, role: resident | crew | manager, language: he | ar | en ✔ תיקון: נוספה en) ·
 `issues` (type, severity 1–5, status: received | planned | fixed, lat/lng, priorityScore, reportersCount, isUrgent, createdAt, closedAt) ·
 `reports` (userId, issueId, description, createdAt) ·
 `photos` (issueId, takenBy, kind: report | detection | after, takenAt, fileUrl) ·
@@ -85,6 +85,7 @@
 - `priorityScore = 10×severity + 2×min(reportersCount,10) + min(waitingDays,14)`; "דחופה" תמיד ראשונה.
 - מיזוג: אותו סוג + ≤ 30 מ' מתקלה **פתוחה**.
 - AI: מחזיר JSON קבוע `{issueFound, type, severity, confidence, descriptionHe, descriptionAr}`.
+  (✔ תיקון: שאלה פתוחה ל-M3 — האם להוסיף `descriptionEn` למשתמשים באנגלית. עד ההחלטה ה-JSON לא משתנה.)
   confidence < 0.5 → לא מוצג (בדיווח תושב: בחירה ידנית). 0.5–0.75 → מוצג עם "?". תשובה לא תקינה = "לא זוהתה תקלה". timeout 10 שניות.
 - ה-AI רק מציע: לא פותח, לא סוגר, לא מוחק ולא משנה עדיפות. נשלחת אליו רק תמונה מטושטשת, בלי פרטים מזהים.
 - תמונה ממצב נסיעה בלי תקלה נמחקת מיד. סגירת משימה רק עם תמונת "אחרי".

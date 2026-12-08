@@ -16,6 +16,10 @@
   "@languageArabic": {
     "description": "שם השפה הערבית, תמיד בערבית, כדי שכל אחד יזהה את השפה שלו."
   },
+  "languageEnglish": "English",
+  "@languageEnglish": {
+    "description": "שם השפה האנגלית, תמיד באנגלית, כדי שכל אחד יזהה את השפה שלו."
+  },
   "roleResident": "תושב",
   "@roleResident": {
     "description": "תפקיד: תושב שמדווח על תקלות."

@@ -1,0 +1,11 @@
+{
+  "@@locale": "en",
+  "appTitle": "CityLens AI",
+  "chooseLanguage": "Choose language",
+  "languageHebrew": "עברית",
+  "languageArabic": "العربية",
+  "languageEnglish": "English",
+  "roleResident": "Resident",
+  "roleCrew": "Maintenance crew",
+  "roleManager": "Manager"
+}
