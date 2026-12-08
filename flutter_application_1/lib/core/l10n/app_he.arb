@@ -1,0 +1,31 @@
+{
+  "@@locale": "he",
+  "appTitle": "CityLens AI",
+  "@appTitle": {
+    "description": "שם האפליקציה. שם מותג, זהה בשתי השפות."
+  },
+  "chooseLanguage": "בחירת שפה",
+  "@chooseLanguage": {
+    "description": "כותרת בוחר השפה במסך הפתיחה."
+  },
+  "languageHebrew": "עברית",
+  "@languageHebrew": {
+    "description": "שם השפה העברית, תמיד בעברית, כדי שכל אחד יזהה את השפה שלו."
+  },
+  "languageArabic": "العربية",
+  "@languageArabic": {
+    "description": "שם השפה הערבית, תמיד בערבית, כדי שכל אחד יזהה את השפה שלו."
+  },
+  "roleResident": "תושב",
+  "@roleResident": {
+    "description": "תפקיד: תושב שמדווח על תקלות."
+  },
+  "roleCrew": "צוות אחזקה",
+  "@roleCrew": {
+    "description": "תפקיד: איש צוות האחזקה."
+  },
+  "roleManager": "מנהל",
+  "@roleManager": {
+    "description": "תפקיד: מנהל."
+  }
+}

@@ -1,0 +1,8 @@
+# הגדרות ליצירת קוד השפות (flutter gen-l10n). עברית היא קובץ התבנית.
+arb-dir: lib/core/l10n
+template-arb-file: app_he.arb
+output-dir: lib/core/l10n/generated
+output-localization-file: app_localizations.dart
+output-class: AppLocalizations
+# בלי '!' בכל שימוש: AppLocalizations.of(context) תמיד מחזיר ערך.
+nullable-getter: false

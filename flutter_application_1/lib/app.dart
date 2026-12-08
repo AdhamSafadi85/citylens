@@ -1,14 +1,49 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 
+import 'core/l10n/app_locales.dart';
+import 'core/l10n/generated/app_localizations.dart';
 import 'core/theme/app_theme.dart';
 import 'features/auth/presentation/splash_screen.dart';
 
-/// שורש האפליקציה. שפות (צעד 3) וניתוב (צעד 4) יתווספו כאן.
-class CityLensApp extends StatelessWidget {
+/// שורש האפליקציה. ניתוב (צעד 4) יתווסף כאן.
+// ✔ תיקון: StatefulWidget עם ValueNotifier לשפה שנבחרה, ותמיכה בעברית ובערבית.
+class CityLensApp extends StatefulWidget {
   const CityLensApp({super.key});
 
   @override
+  State<CityLensApp> createState() => _CityLensAppState();
+}
+
+class _CityLensAppState extends State<CityLensApp> {
+  /// null = לפי שפת המכשיר. לא נשמר בין הפעלות (אחרי הכניסה יישמר ב-Firestore).
+  final _locale = ValueNotifier<Locale?>(null);
+
+  @override
+  void dispose() {
+    _locale.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return MaterialApp(theme: AppTheme.light(), home: const SplashScreen());
+    // רק MaterialApp נבנה מחדש כשהשפה מתחלפת.
+    return ValueListenableBuilder<Locale?>(
+      valueListenable: _locale,
+      builder: (context, locale, _) => MaterialApp(
+        onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
+        theme: AppTheme.light(),
+        locale: locale,
+        supportedLocales: AppLocales.supported,
+        // גם המחרוזות של רכיבי Material (למשל "חזרה") וגם כיוון RTL מגיעים מכאן.
+        localizationsDelegates: const [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        home: SplashScreen(onLocaleChanged: (l) => _locale.value = l),
+      ),
+    );
   }
 }
