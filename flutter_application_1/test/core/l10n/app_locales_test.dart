@@ -17,9 +17,12 @@ void main() {
     );
   });
 
-  test('Arabic resident role keeps its vowel marks', () async {
+  // ✔ תיקון: "مواطن" במקום "مُبلِّغ" — הבדיקה עכשיו על שלושת שמות התפקידים בערבית.
+  test('Arabic role names', () async {
     final ar = await AppLocalizations.delegate.load(AppLocales.arabic);
-    expect(ar.roleResident, 'مُبلِّغ');
+    expect(ar.roleResident, 'مواطن');
+    expect(ar.roleCrew, 'طاقم الصيانة');
+    expect(ar.roleManager, 'مدير');
   });
 
   group('Western digits (0-9) in Arabic', () {

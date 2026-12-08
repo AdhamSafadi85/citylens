@@ -22,7 +22,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get languageArabic => 'العربية';
 
   @override
-  String get roleResident => 'مُبلِّغ';
+  String get roleResident => 'مواطن';
 
   @override
   String get roleCrew => 'طاقم الصيانة';
